@@ -1,0 +1,34 @@
+{
+  "table_of_contents": [
+    {
+      "title": "AlphaSigns: A Continuous ASL Corpus",
+      "heading_level": 1,
+      "page_id": 0
+    },
+    {
+      "title": "Abstract",
+      "heading_level": 2,
+      "page_id": 0
+    },
+    {
+      "title": "1 Introduction",
+      "heading_level": 2,
+      "page_id": 0
+    },
+    {
+      "title": "3 Dataset Statistics",
+      "heading_level": 2,
+      "page_id": 1
+    },
+    {
+      "title": "4 Annotation",
+      "heading_level": 2,
+      "page_id": 2
+    },
+    {
+      "title": "References",
+      "heading_level": 2,
+      "page_id": 2
+    }
+  ]
+}
