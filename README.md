@@ -6,7 +6,7 @@ against a threshold that the project profile states.
 
 ## Architecture Diagram
 
-![Seven stages of how the RAG works](<assets/rag-diagram.svg>)
+![Seven stages of how the RAG works](<assets/rag-diagram.png>)
 
 ## Quickstart
 
