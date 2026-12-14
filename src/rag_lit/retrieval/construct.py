@@ -68,13 +68,25 @@ class Validated:
     dropped: list[str] = field(default_factory=list)
 
 
+def _label_matches_store(label: str, store: str) -> bool:
+    if store == "vectorstore":
+        return label.startswith(("Table", "Untitled table"))
+    return label.startswith(("Figure", "Untitled figure"))
+
+
 def validate_proposal(proposal: dict[str, Any], catalog: Catalog) -> Validated:
     allowed = catalog.source_ids
     dropped = [f"source_id {s}" for s in proposal.get("source_ids", []) if s not in allowed]
-    sources = [s for s in proposal.get("source_ids", []) if s in allowed]
+    sources = list(dict.fromkeys(s for s in proposal.get("source_ids", []) if s in allowed))
     known_labels = catalog.labels_for(sources)
-    dropped += [f"label {label}" for label in proposal.get("labels", []) if label not in known_labels]
-    labels = [label for label in proposal.get("labels", []) if label in known_labels] if len(sources) == 1 else []
+    labels: list[str] = []
+    for label in proposal.get("labels", []):
+        if label not in known_labels:
+            dropped.append(f"label {label}")
+        elif len(sources) != 1:
+            dropped.append(f"label {label} (needs exactly one source)")
+        else:
+            labels.append(label)
     year_min, year_max = proposal.get("year_min"), proposal.get("year_max")
     if year_min is not None and year_max is not None and year_min > year_max:
         dropped.append(f"years {year_min}–{year_max}")
@@ -127,11 +139,10 @@ class QueryConstructor:
         relaxed: list[str] = []
         for store in library_stores:
             types = tuple(t for t in checked.item_types if t in ("section", "table")) if store == "vectorstore" else ()
-            prefix = "Table" if store == "vectorstore" else "Figure"
             base = SearchFilter(
                 source_ids=tuple(checked.sources),
                 item_types=types,
-                labels=tuple(label for label in checked.labels if label.startswith(prefix)),
+                labels=tuple(label for label in checked.labels if _label_matches_store(label, store)),
                 year_min=checked.year_min,
                 year_max=checked.year_max,
             )

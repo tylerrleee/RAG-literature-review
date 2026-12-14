@@ -33,7 +33,7 @@ from rag_lit.settings import Settings
 from rag_lit.store.base import DocumentStore
 from rag_lit.text import alnum, sha256_hex
 
-PARSER_VERSION = "1"  # bump when the parsing rules in bundle/tables/sections/children change
+PARSER_VERSION = "2"  # bump when the parsing rules in bundle/tables/sections/children change
 log = get_logger(__name__)
 
 

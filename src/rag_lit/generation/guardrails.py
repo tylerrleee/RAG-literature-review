@@ -16,6 +16,8 @@ answer resolves the question. A claim that fails is retried, then removed and li
 
 from __future__ import annotations
 
+import itertools
+import re
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
@@ -27,6 +29,83 @@ from rag_lit.providers.gates import ClaimCheck, Gate
 from rag_lit.text import alnum
 
 PageLookup = Callable[[str], list[str]]  # source_id -> page texts as lowercase letters and digits
+UNIT_MISSING_SUFFIX = "has a value but no unit"
+
+_THOUSANDS = re.compile(r"(?<=\d),(?=\d{3}(?!\d))")
+_PLAIN_NUMBER = re.compile(r"([+-]?)(\d+(?:\.\d+)?|\.\d+)")
+_COMPOUND_TOKEN = re.compile(r"(?:(?<=^)|(?<=[\s(\[]))[+-](?:\d+(?:\.\d+)?|\.\d+)|[a-z0-9.]+|[%±]")
+
+
+def _norm_num_text(text: str) -> str:
+    return _THOUSANDS.sub("", text.lower().replace("\u2212", "-").replace("×", "x"))
+
+
+def _value_in_text(value: str, text: str) -> bool:
+    """Check that ``value`` occurs in one individual source text with numeric boundaries and sign preserved."""
+    val = _norm_num_text(value).strip()
+    src = _norm_num_text(text)
+    if not val:
+        return True
+    plain = _PLAIN_NUMBER.fullmatch(val)
+    if plain:
+        sign, digits = plain.groups()
+        pattern = re.compile(r"(?<![\d.])([+-]?)" + re.escape(digits) + r"(?!\d|\.\d)")
+        for match in pattern.finditer(src):
+            found_sign = match.group(1)
+            start = match.start(1)
+            is_signed_neg = found_sign == "-" and (start == 0 or not src[start - 1].isalnum())
+            if sign == "-":
+                if is_signed_neg:
+                    return True
+            elif sign == "+":
+                if found_sign == "+":
+                    return True
+            elif not is_signed_neg:
+                return True
+        return False
+    parts = _COMPOUND_TOKEN.findall(val)
+    if not parts:
+        return alnum(val) in alnum(src) if alnum(val) else val in src
+    first, last = parts[0], parts[-1]
+    left = r"(?<![\d.])" if first[0].isdigit() else (r"(?<![a-z0-9])" if first[0] in "+-" else "")
+    right = r"(?!\d|\.\d)" if last[-1].isdigit() else ""
+    body_parts = [re.escape(parts[0])]
+    for prev, curr in itertools.pairwise(parts):
+        sep = r"[\s,;:–—-]+" if prev[-1].isdigit() and curr[0].isdigit() else r"[\s]*"
+        body_parts.append(sep + re.escape(curr))
+    return re.search(left + "".join(body_parts) + right, src) is not None
+
+
+def _table_cell_problems(cells: Sequence[str], rows: Sequence[Sequence[str]], quote: str) -> tuple[bool, list[str]]:
+    if not cells:
+        return True, []
+    norm_rows = [{alnum(cell) for cell in row if alnum(cell)} for row in rows]
+    all_alnum = {cell for row in norm_rows for cell in row}
+    all_raw = {cell.strip() for row in rows for cell in row if cell.strip()}
+    for c in cells:
+        stripped = c.strip()
+        key = alnum(c)
+        if not stripped or (key not in all_alnum if key else stripped not in all_raw):
+            return False, ["a cited cell is not in the table"]
+    if len(rows) <= 1:
+        return True, []
+    header = norm_rows[0]
+    data_pairs = list(zip(rows[1:], norm_rows[1:], strict=True))
+    data_rows = [norm for _, norm in data_pairs]
+    non_header = [alnum(c) for c in cells if alnum(c) and alnum(c) not in header]
+    if all(_value_in_text(c, quote) for c in cells):
+        return True, []
+    if len(non_header) >= 2 and not any(all(c in row for c in non_header) for row in data_rows):
+        return False, ["cited cells do not belong to the same table row"]
+    if non_header:
+        matched_rows = [
+            norm
+            for raw, norm in data_pairs
+            if sum(1 for cell in raw if cell.strip() and _value_in_text(cell, quote)) >= 2
+        ]
+        if matched_rows and not any(all(c in row for c in non_header) for row in matched_rows):
+            return False, ["a cited cell does not belong to the quoted table row"]
+    return True, []
 
 
 @dataclass
@@ -56,6 +135,7 @@ def check_citations(
     for n, claim in enumerate(answer.claims):
         problems: list[str] = []
         cited: list[Citation] = []
+        from_figure_image = False
         if not claim.evidence:
             problems.append("cites no evidence")
         for ref in claim.evidence:
@@ -65,12 +145,16 @@ def check_citations(
                 continue
             quote = alnum(ref.quote)
             quote_ok = bool(quote) and quote in alnum(item.page_content)
-            table_cells = {alnum(cell) for row in item.rows for cell in row}
-            cells_ok = all(alnum(c) in table_cells for c in ref.cells)
+            cells_ok, cell_problems = _table_cell_problems(ref.cells, item.rows, ref.quote)
             if not quote_ok:
                 problems.append(f"{ref.id}: the quote is not in the item text word for word")
-            if ref.cells and not cells_ok:
-                problems.append(f"{ref.id}: a cited cell is not in the table")
+            for cell_problem in cell_problems:
+                problems.append(f"{ref.id}: {cell_problem}")
+            if ref.read_from_image:
+                if item.item_type == "figure":
+                    from_figure_image = True
+                else:
+                    problems.append(f"{ref.id}: read_from_image is only valid for figure items")
             page: int | None = None
             if item.origin == "library":
                 if item.item_type in ("table", "figure"):
@@ -96,9 +180,9 @@ def check_citations(
                     read_from_image=ref.read_from_image, quote_ok=quote_ok, cells_ok=cells_ok,
                 )
             )  # fmt: skip
-        value = alnum(claim.value)
-        held = "".join(alnum(c.quote + " ".join(c.cells)) for c in cited)
-        if value and not any(c.read_from_image for c in cited) and value not in held:
+        value = claim.value.strip()
+        sources = [text for c in cited for text in (c.quote, *c.cells) if text]
+        if value and not from_figure_image and not any(_value_in_text(value, s) for s in sources):
             problems.append(f"the value '{claim.value}' is not in the cited quotes or cells")
         report.claims.append(
             ClaimResult(
@@ -146,7 +230,7 @@ def check_answers(
 ) -> tuple[float, bool, list[str], dict[str, Any] | None]:
     """Does the answer resolve every part of the question? Returns (score, passed, missing parts, gate usage)."""
     rule_missing = [
-        f"claim {n + 1} has a value but no unit"
+        f"claim {n + 1} {UNIT_MISSING_SUFFIX}"
         for n, c in enumerate(answer.claims)
         if c.value.strip() and not c.unit.strip()
     ]

@@ -253,6 +253,21 @@ class Catalog(Model):
         """source_id -> lowercase letters and digits of "<id> <title>", for entity coverage checks."""
         return {s.source_id: alnum(f"{s.source_id} {s.title}") for s in self.sources}
 
+    def matches_entity(self, entity: str) -> bool:
+        """True when ``entity`` matches a source id or title (exact normalized match, or >= 2-word phrase match)."""
+        norm = alnum(entity)
+        if not norm:
+            return False
+        phrase = spaced(entity)
+        is_multiword = len(phrase.split()) >= 2
+        for s in self.sources:
+            for field in (s.source_id, s.title):
+                if norm == alnum(field):
+                    return True
+                if is_multiword and f" {phrase} " in f" {spaced(field)} ":
+                    return True
+        return False
+
 
 @dataclass
 class Citation:

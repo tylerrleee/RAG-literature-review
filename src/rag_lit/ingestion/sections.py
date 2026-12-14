@@ -18,7 +18,12 @@ from rag_lit.domain.models import SectionItem, SourceBundle
 from rag_lit.text import sha256_hex, spaced
 
 HEADERS = [("#", "h1"), ("##", "h2"), ("###", "h3"), ("####", "h4")]
-SKIP_HEADINGS = ("references", "acknowledg", "ccs concepts", "acm reference format", "keywords")
+_SKIP_HEADING_RE = re.compile(
+    r"^\s*(?:(?:\d+(?:\.\d+)*|[IVXLC]+)\.?\s+)?"
+    r"(?:references|acknowledg(?:e)?ments?|ccs concepts|acm reference format|keywords)"
+    r"[\s:.,]*$",
+    re.IGNORECASE,
+)
 MIN_SECTION_WORDS = 10
 
 
@@ -60,7 +65,7 @@ def split_sections(source: SourceBundle, markdown_no_tables: str, word_limit: in
         page_start = headings[match].page if match is not None else 1
         page_end = headings[match + 1].page if match is not None and match + 1 < len(headings) else len(source.pages)
         heading_path = " > ".join(path)
-        if any(skip in h.lower() for h in path for skip in SKIP_HEADINGS):
+        if any(_SKIP_HEADING_RE.match(h) for h in path):
             result.skips.append((heading_path, "skipped heading"))
             continue
         if len(doc.page_content.split()) < MIN_SECTION_WORDS:

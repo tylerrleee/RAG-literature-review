@@ -75,7 +75,6 @@ class Router:
         self.enabled = list(settings.retrieval.stores)
         self.system = build_route_system(self.enabled, catalog.card())
         self.schema = route_schema(self.enabled)
-        self._names = catalog.names_norm()
 
     def _pick(self, sub_query: SubQuery, scope: str) -> tuple[list[str], str, str | None]:
         user = (
@@ -100,7 +99,7 @@ class Router:
             norm = alnum(entity)
             sources = self.store.entity_sources(self.collection, norm, modality) if norm else {}
             entity_sources[entity] = sources
-            in_catalog = any(norm in name for name in self._names.values())
+            in_catalog = self.catalog.matches_entity(entity)
             if norm and not sources and not in_catalog:
                 uncovered.append(entity)
         stores = [s for s in STORES if s in self.enabled and (s in picked or (s == "websearch" and uncovered))]

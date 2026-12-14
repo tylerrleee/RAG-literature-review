@@ -185,8 +185,12 @@ class ClaudeCodeChatModel(BaseChatModel):
             self.tracker.add(record)
 
         structured = result.get("structured_output")
-        if result.get("is_error") or not result:
-            detail = result.get("result") or (completed.stderr or "")[-300:] or "no output"
+        if completed.returncode != 0 or result.get("is_error") or not result:
+            detail = (
+                (result.get("result") if result.get("is_error") else "")
+                or (completed.stderr or "")[-300:]
+                or (f"exit code {completed.returncode}" if completed.returncode != 0 else "no output")
+            )
             raise ProviderError(f"claude -p ({step}): {detail}")
         if schema is not None and structured is None:
             said = str(result.get("result") or "")[:200]

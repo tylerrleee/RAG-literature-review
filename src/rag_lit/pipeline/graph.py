@@ -33,7 +33,14 @@ from langgraph.types import Send
 from rag_lit.domain.models import Catalog, Evidence
 from rag_lit.errors import ProviderError
 from rag_lit.generation.generator import AnswerGenerator, GenerationRequest
-from rag_lit.generation.guardrails import PageIndex, check_answers, check_citations, check_grounded, evidence_by_id
+from rag_lit.generation.guardrails import (
+    UNIT_MISSING_SUFFIX,
+    PageIndex,
+    check_answers,
+    check_citations,
+    check_grounded,
+    evidence_by_id,
+)
 from rag_lit.generation.prompts import GAPS_SYSTEM
 from rag_lit.generation.report import build_record, render_markdown, write_answer
 from rag_lit.generation.schemas import GAPS_SCHEMA, DraftAnswer
@@ -75,6 +82,7 @@ class RagState(TypedDict, total=False):
     missing: list[str]
     feedback: str
     generation_retries: int
+    round_retries: int
     web_rounds: int
     stopped: str
     final: dict[str, Any]
@@ -242,20 +250,30 @@ class RagPipeline:
         problems = citations.problems + [
             f"claim {n + 1}: the quotes do not support the claim (gate P(yes) = {scores[n]:.2f})" for n in weak
         ]
+        unbacked_summary = not answer.claims and bool(answer.summary.strip()) and not answer.error
+        if unbacked_summary:
+            problems.append("summary: makes statements without any cited claim")
+        needs_fix = bool(failed) or unbacked_summary
         checks = {"failed": failed, "problems": problems, "grounded_scores": scores}
         entry = [{"node": "grounding", "claims": len(answer.claims), "failed": failed, "gate_usage": usage}]
         retries = state.get("generation_retries", 0)
-        if failed and not answer.error and retries < d.settings.loop.max_generation_retries and d.tracker.has_room():
+        round_retries = state.get("round_retries", 0)
+        if (
+            needs_fix
+            and not answer.error
+            and round_retries < d.settings.loop.max_generation_retries
+            and d.tracker.has_room()
+        ):
             return {
                 "checks": checks | {"next": "generate"}, "feedback": "\n".join(problems),
-                "generation_retries": retries + 1, "log": entry,
+                "generation_retries": retries + 1, "round_retries": round_retries + 1, "log": entry,
             }  # fmt: skip
-        if failed:
+        if needs_fix:
             removed = [
                 answer.claims[n].model_dump() | {"problems": [p for p in problems if p.startswith(f"claim {n + 1}:")]}
                 for n in failed
             ]
-            # The summary was written before any claim was checked, so it may rest on the removed claims. It is
+            # The summary was written before any claim was checked, so it may rest on removed or absent claims. It is
             # withheld (the report says so); the model's text stays in `withheld_summary` for the JSON record.
             answer = answer.model_copy(
                 update={
@@ -282,7 +300,9 @@ class RagPipeline:
         web_allowed = (
             d.web is not None and state.get("web_rounds", 0) < d.settings.loop.max_web_rounds and d.tracker.has_room()
         )
-        next_node = "finalize" if passed or not web_allowed else "web_fill"
+        # Only content incompleteness (gate score < answers_min) triggers web search; unit-formatting omissions stay in `missing`.
+        needs_web = score < d.settings.gates.answers_min
+        next_node = "web_fill" if needs_web and web_allowed else "finalize"
         return {
             "checks": state["checks"] | {"answers": {"score": score, "passed": passed}, "next": next_node},
             "missing": missing,
@@ -295,7 +315,7 @@ class RagPipeline:
     def _web_fill(self, state: RagState) -> dict[str, Any]:
         d = self.d
         assert d.web is not None
-        missing = state.get("missing", [])
+        missing = [m for m in state.get("missing", []) if not m.endswith(UNIT_MISSING_SUFFIX)] or [state["question"]]
         try:
             raw = d.llm.structured(
                 system=GAPS_SYSTEM,
@@ -318,6 +338,7 @@ class RagPipeline:
         return {
             "evidence": found,
             "web_rounds": state.get("web_rounds", 0) + 1,
+            "round_retries": 0,
             "log": [{"node": "web_fill", "queries": queries, "kept": len(found), "errors": errors}],
         }
 
@@ -377,7 +398,7 @@ class RagPipeline:
     def initial_state(self, question: str) -> RagState:
         return {
             "question": question, "scope": "", "sub_queries": [], "evidence": [], "subquery_results": [], "log": [],
-            "answer": None, "checks": {}, "missing": [], "feedback": "", "generation_retries": 0, "web_rounds": 0,
+            "answer": None, "checks": {}, "missing": [], "feedback": "", "generation_retries": 0, "round_retries": 0, "web_rounds": 0,
             "stopped": "", "final": {},
         }  # fmt: skip
 

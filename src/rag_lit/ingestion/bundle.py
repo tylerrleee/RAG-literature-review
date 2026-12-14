@@ -56,26 +56,38 @@ def load_bundle(path: Path) -> SourceBundle:
         raise IngestionError(
             f"bundle {path.name} is incomplete: missing {missing}", hint="rebuild it with /paper2research"
         )
-    meta = json.loads((path / "assets/meta/metadata.json").read_text())
-    pages = (path / "assets/meta/text.txt").read_text(errors="ignore").split("\f")
-    markdown = markdown_path.read_text()
-    toc = json.loads((path / "assets/meta/marker_meta.json").read_text()).get("table_of_contents", [])
+    try:
+        meta = json.loads((path / "assets/meta/metadata.json").read_text(encoding="utf-8"))
+        pages = (path / "assets/meta/text.txt").read_text(encoding="utf-8", errors="ignore").split("\f")
+        markdown = markdown_path.read_text(encoding="utf-8")
+        marker_meta = json.loads((path / "assets/meta/marker_meta.json").read_text(encoding="utf-8"))
+        if not isinstance(meta, dict) or not isinstance(marker_meta, dict):
+            raise ValueError("metadata.json and marker_meta.json must be JSON objects")
+        toc = marker_meta.get("table_of_contents", [])
+        if not isinstance(toc, list):
+            raise ValueError("table_of_contents must be a list")
+        year = int(meta["year"]) if str(meta.get("year", "")).isdigit() else None
+        authors = list(meta.get("authors") or [])
+        heading_pages = compute_heading_pages(markdown, toc)
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError, KeyError, TypeError, ValueError) as error:
+        raise IngestionError(
+            f"bundle {path.name} is unreadable: {error}", hint="rebuild it with /paper2research"
+        ) from error
     if not markdown.strip() or len(pages) < 2:
         raise IngestionError(
             f"bundle {path.name}: need markdown and at least 2 pages, found {len(markdown.split())} words and {len(pages)} page(s)"
         )
-    year = int(meta["year"]) if str(meta.get("year", "")).isdigit() else None
     return SourceBundle(
         source_id=path.name,
         path=path,
         markdown=markdown,
         title=meta.get("title") or path.name,
-        authors=list(meta.get("authors") or []),
+        authors=authors,
         year=year,
         venue=meta.get("venue") or "",
         arxiv_id=meta.get("arxiv_id") or "",
         doi=meta.get("doi") or "",
         pages=pages,
         toc=toc,
-        heading_pages=compute_heading_pages(markdown, toc),
+        heading_pages=heading_pages,
     )

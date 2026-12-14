@@ -33,12 +33,14 @@ def _where(c: Any) -> str:
 
 
 def summary_text(answer: DraftAnswer) -> str:
-    """The summary, unless a claim was removed: the model wrote the summary before the claims were checked, so with any
-    removed claim it may state a fact that no surviving claim supports, and it is withheld."""
+    """The summary, unless a claim was removed or no cited claim supports it: the model wrote the summary before the
+    claims were checked, so it is withheld and the reason is stated."""
     if answer.removed_claims:
         n = len(answer.removed_claims)
         failed = "1 claim failed its checks and was" if n == 1 else f"{n} claims failed their checks and were"
         return f'(summary withheld: {failed} removed; see "Removed claims" below)'
+    if answer.withheld_summary:
+        return "(summary withheld: no cited claims supported the summary)"
     return answer.summary or "(no answer)"
 
 
