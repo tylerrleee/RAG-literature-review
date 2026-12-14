@@ -35,3 +35,12 @@ make ask Q="For How2Sign, YouTube-ASL and OpenASL, what are the hours, number of
 
 See the module docstring in [src/rag_lit/__init__.py](src/rag_lit/__init__.py) and [docs/decisions.md](docs/decisions.md).
 The paper bundle format that `ingest` reads is in [docs/bundle-format.md](docs/bundle-format.md).
+
+## Notebooks
+
+`notebooks/` holds the S1–S7 notebooks of the retired `text2sign/RAG_literature`. They are the reference for the package. Milestone 8 replaces them with thin notebooks.
+
+- **Kernel:** `text2sign-paper-tools` (the text2sign `.venv`). This repository's `.venv` does not have `langchain-postgres`, which the notebooks need. The packages are listed in `notebooks/requirements.txt`.
+- **Settings:** each notebook loads `config.toml`, then replaces `models`, `rag.stores` and `rag.retrieval.children_per_parent` with the values in `notebooks/notebooks.toml`. The profile in `profiles/text2sign/` supplies `requirements.yaml` and `questions.md`.
+- **Stores:** the notebooks use their own Postgres database `rag_literature` and the folder `notebooks/data/` (gitignored). They never touch the package database `rag_lit`.
+- **Run order:** S1 once, S2 to index, then S3–S6; S7 runs S3–S6 with `%run -i`. Cells that call Claude, Jev or Exa run only when `RUN_CHECKS` is true. S7 sets it to false while it loads S3–S6.
