@@ -1,0 +1,87 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rag-literature"
+version = "0.1.0"
+description = "Self-reflective RAG over paper bundles: Postgres + pgvector, LangGraph, Claude Code headless."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.8,<3",
+    "pydantic-settings>=2.4,<3",
+    "structlog>=24.1",
+    "psycopg[binary]>=3.2,<4",
+    "langchain-core>=1.0,<2",
+    "langchain-text-splitters>=1.0,<2",
+    "langgraph>=1.0,<2",
+    "httpx>=0.27,<1",
+    "pyyaml>=6,<7",
+]
+
+[project.optional-dependencies]
+# bge-m3 on Apple MPS. Imported lazily; the offline tests do not need it.
+local-models = ["sentence-transformers>=5,<7"]
+# TypeSafe Jev gates (relevance, groundedness, completeness). Imported lazily.
+typesafe = ["typesafe-sdk>=0.7.6"]
+
+[project.scripts]
+rag-lit = "rag_lit.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8,<9",
+    "pytest-cov>=5",
+    "ruff>=0.8",
+    "mypy>=1.11",
+    "types-PyYAML",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rag_lit"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"migrations" = "rag_lit/_migrations"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers --strict-config -m 'not live'"
+markers = [
+    "unit: no network, no database (set by tests/unit/)",
+    "integration: needs Postgres with pgvector (set by tests/integration/)",
+    "e2e: whole pipeline with fakes (set by tests/e2e/)",
+    "live: needs the claude login, TYPESAFE_API_KEY or EXA_API_KEY (set by tests/live/)",
+]
+
+[tool.coverage.run]
+source = ["src/rag_lit"]
+branch = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = [
+    "E501",    # prose lines in docstrings and comments; ruff format wraps code
+    "RUF001", "RUF002", "RUF003",  # the paper text and docs use typographic characters on purpose
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["B011"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+plugins = ["pydantic.mypy"]
+mypy_path = "src"
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = ["sentence_transformers.*", "typesafe_sdk.*", "torch.*", "huggingface_hub.*"]
+ignore_missing_imports = true
+follow_imports = "skip"

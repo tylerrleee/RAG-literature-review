@@ -1,0 +1,71 @@
+# Tuning values for rag-lit. Secrets go in .env. Any value can be overridden with RAG_<SECTION>__<FIELD>.
+# Shape: the top-level keys and the [rag.*] tables of text2sign/RAG_literature/config.toml, with these changes:
+#   - [models.*] (the S1 model record) is gone; revisions are pinned in models.lock.json.
+#   - [rag.stores] now holds only pg_url and collection. The record manager and the file docstore are replaced by Postgres tables.
+#   - [rag.corpus] and [rag.profile] are new: they replace the hard-coded research/resources path and the project domain text.
+#   - children_per_parent is gone: the search collapses children to parents in SQL before LIMIT, so k counts parents.
+#   - rrf_k and hnsw_ef_search are new knobs for the one-statement hybrid search.
+# Thresholds marked "proposal" are not measured. Calibrate them on profiles/text2sign/questions.md.
+
+token_budget = 200000        # all Claude Code tokens that one question may use (design A6)
+section_word_limit = 1000    # S1 decision D3, chosen 2026-12-05 (design B6); longer sections are split at paragraph breaks
+data_dir = "data"            # answers are written to <data_dir>/answers/
+
+[rag.embedder]
+repo = "BAAI/bge-m3"         # revision pinned in models.lock.json under "rag_embedder"
+device = "mps"
+dim = 1024                   # fixed by migrations/0001_init.sql (vector(1024))
+batch_size = 8
+
+[rag.llm]
+# Claude calls run through Claude Code headless mode (claude -p) on the claude.ai subscription login.
+# They count against the subscription usage limits. No ANTHROPIC_API_KEY is used.
+claude_bin = "claude"
+structured = "claude-haiku-5-5"   # translation, routing, query construction, web queries
+answer = "claude-sonnet-5-5"      # answer writing
+effort_structured = "low"        # Haiku 5.5 thinks by default (default effort medium)
+effort_answer = "high"
+timeout_structured_s = 180       # seconds per claude -p call (subprocess timeout)
+timeout_answer_s = 900
+
+[rag.gates]
+model = "jev-latest"         # TypeSafe Jev, typesafe-sdk
+relevance_min = 0.5          # proposal
+grounded_min = 0.5           # proposal
+answers_min = 0.5            # proposal
+
+[rag.stores]
+pg_url = "postgresql://localhost:5432/rag_lit"
+collection = "text2sign-lit"   # workspace isolation; every table row carries it
+
+[rag.retrieval]
+stores = ["vectorstore", "websearch"]   # "imagestore" joins in phase 2 (figures)
+k_single = 4
+k_per_source = 3
+k_open = 8
+child_chunk_chars = 1200
+child_overlap = 150
+dense_top_k = 40             # children from bge-m3 search before fusion
+keyword_top_k = 40           # children from Postgres full-text search before fusion
+rrf_k = 60                   # reciprocal rank fusion constant
+hnsw_ef_search = 100
+
+[rag.loop]
+max_sub_queries = 5
+max_generation_retries = 2
+max_web_rounds = 1
+budget_reserve = 20000       # tokens kept free under token_budget for the last answer
+max_concurrency = 1          # LangGraph branches run one at a time (bge-m3 on MPS is not tested with threads)
+
+[rag.web]
+provider = "exa"
+results = 5
+max_characters = 4000        # page text per web result
+
+[rag.corpus]
+root = "../text2sign/research/resources"   # relative paths resolve against this file's folder
+descriptions_dir = "profiles/text2sign/descriptions"   # generated table summaries, <doc_id>.txt (see its README.md);
+                                                         # empty = no summary children
+
+[rag.profile]
+path = "profiles/text2sign"
