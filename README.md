@@ -31,11 +31,6 @@ make ask Q="For How2Sign, YouTube-ASL and OpenASL, what are the hours, number of
 | `rag-lit ingest [--prune]` | Indexes the paper bundles; unchanged papers cost no embedding calls |
 | `rag-lit ask "<question>"` | Runs the full loop and writes `data/answers/<time>-<question>.{md,json}` |
 
-## Layout
-
-See the module docstring in [src/rag_lit/__init__.py](src/rag_lit/__init__.py) and [docs/decisions.md](docs/decisions.md).
-The paper bundle format that `ingest` reads is in [docs/bundle-format.md](docs/bundle-format.md).
-
 ## Notebooks
 
 `notebooks/` serves as a walkthrough of the RAG.
