@@ -8,6 +8,10 @@ Status (2026-12-13): proof of concept, milestones 1–6 built. Text and tables a
 harness (milestone 7) and the thin notebooks (milestone 8) are not built. Design: [docs/design.md](docs/design.md).
 Decisions, departures from the blueprint and findings from the first live runs: [docs/decisions.md](docs/decisions.md).
 
+## Architecture Diagram
+
+![Seven stages of how the RAG works](<assets/rag-diagram.svg>)
+
 ## Quickstart
 
 ```bash
