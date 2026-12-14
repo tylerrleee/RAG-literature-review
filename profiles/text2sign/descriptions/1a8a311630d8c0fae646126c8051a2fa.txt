@@ -1,0 +1,1 @@
+The table compares 11 sign language translation datasets. Rows list datasets with their language, vocabulary size, video hours, number of signers, and source. Columns show metrics: language, vocabulary, duration (hours), signer count, and origin. Units: vocabulary (tokens), hours (time), signers (count), source (text).

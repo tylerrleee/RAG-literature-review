@@ -1,0 +1,1 @@
+The table compares existing English-to-ASL gloss translation systems across three datasets, using BLEU-4 as the metric, measured as a dimensionless score indicating translation quality. Rows list studies; columns show dataset and BLEU-4 score.

@@ -1,0 +1,1 @@
+The table compares motion reconstruction methods on the Phoenix-2014 dataset. Rows show evaluation models (Real Motion, PT variants, Ours) with training keypoints. Columns include R-Precision (top 1–5), FID, and MM-dist metrics. Units: R-Precision and MR-Precision are proportions (↑), FID and MM-dist are scores (↓).

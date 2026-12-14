@@ -1,0 +1,1 @@
+The table compares foundation models (“SMPLer-X-MN”) varying in backbone size (S, B, L, H) and training datasets (#Datasets). Metrics include MPJPE (3DPW) and PVE (other benchmarks), with FPS (inference speed) and MPE (mean primary error) also shown. Units: FPS in frames/sec, MPE in millimeters.

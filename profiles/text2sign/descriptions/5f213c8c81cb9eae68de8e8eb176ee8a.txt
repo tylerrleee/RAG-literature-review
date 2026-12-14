@@ -1,0 +1,1 @@
+The table compares different 3D hand and face reconstruction methods on DNA-Rendering-HiRes data. Rows list methods; columns show metrics (PA-PVE and PVE in mm) averaged over “All,” “Hands,” and “Face” regions. Metrics indicate average point-wise error in millimeters, lower values are better.

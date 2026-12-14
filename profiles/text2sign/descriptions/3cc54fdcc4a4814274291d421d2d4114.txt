@@ -1,0 +1,1 @@
+The table compares translation performance of English to glosses using RAG, varying the number of examples and whether embeddings are anonymized. Metrics include BLEU-1 to BLEU-4, ROUGE-L, METEOR, CHrF, and TER, with higher values (↑) indicating better quality except for TER (↓). Results are mean ± std across 10 repetitions.

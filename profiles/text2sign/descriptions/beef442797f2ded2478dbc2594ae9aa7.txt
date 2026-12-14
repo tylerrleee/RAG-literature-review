@@ -1,0 +1,1 @@
+The table compares predicted question types against ground truth labels. Rows are true categories; columns are predicted categories. Metrics are correct predictions (bold) and misclassifications, with units as counts per category.

@@ -1,0 +1,1 @@
+The table compares section headings (rows) with their corresponding page numbers (columns). It lists research sections on ASL corpora, annotation tools, and recognition methods, with page numbers indicating where each section begins. No metrics or units are present.

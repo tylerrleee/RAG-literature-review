@@ -1,0 +1,1 @@
+The table compares three 3D human model variants—“SMPL”, “SMPL+H”, and SMPL-X—across keypoint configurations. It reports mean vertex-to-vertex and joint errors in millimeters, showing how richer modeling affects accuracy.

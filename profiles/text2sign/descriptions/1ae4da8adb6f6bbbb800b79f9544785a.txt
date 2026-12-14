@@ -1,0 +1,1 @@
+The table compares high- and low-resolution image quality metrics across body, right hand, left hand, face, and total regions. Metrics are mean accuracy scores, unitless, showing performance differences by resolution and body part.

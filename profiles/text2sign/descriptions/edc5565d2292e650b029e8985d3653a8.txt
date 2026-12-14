@@ -1,0 +1,1 @@
+The table compares existing ASL datasets by their vocabulary size, recording hours, number of signers, video resolutions, modalities, gloss labeling standards, and annotation tools. Metrics include count-based units (e.g., “K” for thousands) and qualitative descriptors for labeling and tools.

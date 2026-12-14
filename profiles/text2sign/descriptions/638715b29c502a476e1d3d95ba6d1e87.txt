@@ -1,0 +1,1 @@
+The table compares word-level sign language datasets across languages. Rows list datasets; columns show gloss count, video count, signer count, data type, and language. Metrics include number of glosses, videos, signers, and sensor modalities (RGB, depth), with units implied as counts and types.

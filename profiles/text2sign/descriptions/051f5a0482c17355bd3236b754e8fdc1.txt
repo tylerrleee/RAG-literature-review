@@ -1,0 +1,9 @@
+This is a grouped bar chart comparing Precision (blue) and Recall (red) scores across four question types: Yes/No Question, Wh- Question, Negation, and Conditional. The y-axis represents “Score,” ranging from 0.0 to 1.0. Each question type has two bars: one for Precision and one for Recall, with values labeled on top.
+
+Key values:
+- Yes/No: Precision 0.98, Recall 0.93
+- Wh-: Precision 0.93, Recall 0.98
+- Negation: Precision 0.79, Recall 1.00
+- Conditional: Precision 0.95, Recall 0.95
+
+The main point is that Recall is generally high across all categories, with Negation achieving perfect Recall (1.00). Precision is slightly lower for Negation (0.79), suggesting it may produce more false positives. The chart visually highlights performance trade-offs between Precision and Recall for different question types, useful for evaluating NLP models.

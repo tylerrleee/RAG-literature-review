@@ -1,0 +1,1 @@
+The table compares ASL gloss categories (e.g., fingerspelling, name signs, compounds) with their gloss formats, examples, and explanations. Metrics include gloss markers (like fs-, ns-, +), spatial indicators (i:j), and agreement markers (e.g., IX-1p). Units are symbolic gloss forms and usage contexts.

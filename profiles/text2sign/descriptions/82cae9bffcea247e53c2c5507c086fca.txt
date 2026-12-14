@@ -1,0 +1,1 @@
+The table compares datasets by video count, frame count, data type (W, H, S, SG), and signer count. Metrics are video quantity, frame quantity, and number of signers. Units: video count (K), frame count (M), signer count (number).

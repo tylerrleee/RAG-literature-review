@@ -1,0 +1,1 @@
+The table compares four models’ top-1, top-5, and top-10 accuracy percentages across four WLASL video subsets (WLASL100, WLASL300, WLASL1000, WLASL2000). Rows represent models; columns show subset-specific accuracy metrics in percent.

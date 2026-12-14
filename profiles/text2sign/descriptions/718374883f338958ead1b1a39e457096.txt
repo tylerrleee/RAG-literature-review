@@ -1,0 +1,1 @@
+The table compares three data sampling strategies—balanced, weighted, and concat—for training SMPLer-X-H32 models. Rows show methods and strategies; columns list instance count and mean pose error (MPE) in millimeters.

@@ -1,0 +1,1 @@
+The table compares performance of facial reconstruction methods on NoW and FaceScape benchmarks. Rows list methods; columns show metrics: Median, Mean, Std (NoW), CD, MNE, CR (FaceScape). Metrics are in arbitrary units, with lower values better for CD, MNE, Median, Mean, Std; higher for CR.

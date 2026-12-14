@@ -1,0 +1,1 @@
+The table compares various 3D hand pose and mesh reconstruction methods on the HO3D dataset. Rows list methods; columns show metrics: AUC_J (↑), PA-MPJPE (↓, mm), AUC_V (↑), PA-MPVPE (↓, mm), F@5 (↑), and F@15 (↑). Metrics evaluate joint and mesh accuracy, with higher AUC and F values, lower PA errors indicating better performance.

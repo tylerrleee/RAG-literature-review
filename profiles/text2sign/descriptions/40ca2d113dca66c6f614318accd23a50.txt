@@ -1,0 +1,8 @@
+This figure compares four neural network architectures for gesture recognition, each processing temporal sequences of visual data. All architectures take “Gloss” (a gesture label) as input and process sequences over time. 
+
+a) 2D Conv. RNN: Uses 2D convolutional layers on individual frames, followed by GRUs to capture temporal dynamics.  
+b) 3D Conv.: Replaces 2D convolutions with a 3D convolutional block that processes spatiotemporal data directly across frames.  
+c) Pose RNN: Processes skeletal keypoints (Keypoints 1 to K) over time using GRUs.  
+d) Pose TGCN: Uses a Temporal Graph Convolution (TGCN) layer on keypoints, modeling interactions between joints over time.
+
+Each diagram shows input data (images or keypoints), a pooling layer, and a temporal processing unit. The “time” axis runs horizontally, indicating sequential processing. The main point is to illustrate how different architectures—ranging from traditional CNNs to graph-based models—handle gesture data, with TGCN (d) being the most advanced for modeling joint relationships.

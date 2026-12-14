@@ -1,0 +1,5 @@
+This is a grouped bar chart comparing automatic evaluation metrics (ROUGE, BLEU-1 to BLEU-4) for two content types: “News” and “VLOG.” Each metric has four bars: “whole” (solid) and “non-dup” (hatched) for both News and VLOG. The y-axis shows scores (0–30), x-axis lists the metrics. 
+
+For all metrics, “News, whole” scores are highest, followed by “News, non-dup,” then “VLOG, whole,” and lowest for “VLOG, non-dup.” Scores generally decrease as BLEU order increases (BLEU-1 > BLEU-2 > BLEU-3 > BLEU-4). 
+
+The main point: News content consistently outperforms VLOG content across all metrics, and removing duplicates (“non-dup”) slightly reduces scores for both types. This suggests that news summaries are more consistent and higher-quality than VLOG summaries under these metrics, and duplication has a minor negative impact. The chart visually supports the claim that automatic metrics favor structured, non-repetitive content like news over more variable, potentially duplicated VLOG content.

@@ -1,0 +1,1 @@
+The table compares 3D face reconstruction benchmarks by year, disentanglement capability (neutral mesh prediction), expression and viewpoint diversity, number of persons, and number of ground truth scans. Metrics include binary indicators for features and counts in person and scan units.

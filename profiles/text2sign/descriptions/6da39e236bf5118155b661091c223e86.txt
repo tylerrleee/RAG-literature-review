@@ -1,0 +1,1 @@
+The table compares ASL-to-English translation models trained on different datasets and schedules. Rows show approaches (including ours with/without pretraining). Columns list metrics: BLEU-1 to BLEU-4 and BLEURT, all unitless scores measuring translation quality.

@@ -1,0 +1,1 @@
+The table compares model performance across varying training dataset sizes (#Data.) and seen benchmarks (#Seen), evaluated on multiple human pose datasets using MPE (mean primary error) in mm. Metrics include PVE for most datasets and MPJPE for 3DPW. Top-1 and second-best scores are highlighted. It assesses how training on different domains affects generalization.

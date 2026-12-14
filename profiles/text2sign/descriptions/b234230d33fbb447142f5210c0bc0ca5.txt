@@ -1,0 +1,5 @@
+This figure illustrates how signs in sign language can be ambiguous or context-dependent. It’s divided into three labeled sections (a, b, c), each showing different signers performing signs with varying hand positions or movements.
+
+In (a), the same sign is used for both the verb “Wish” and the adjective “hungry,” showing semantic overlap. In (b), the same sign represents “Rice” and “Soup,” demonstrating how context or additional cues may distinguish meaning. In (c), signers perform “Scream” with different hand positions and movement amplitudes, highlighting how non-manual features or gesture variation can convey nuance.
+
+There are no axes or numerical values — it’s a qualitative visual comparison. The main point is that sign language signs aren’t always one-to-one; they can carry multiple meanings or be modified to convey different nuances, depending on context, hand configuration, or signer variation. This supports the idea that sign language is richly expressive and context-sensitive, not rigidly fixed.

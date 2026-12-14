@@ -1,0 +1,1 @@
+The table compares whole-body 3D pose estimation methods on the 3DPW dataset. Rows list methods, columns show MPJPE and PA-MPJPE metrics in millimeters. † indicates finetuning on 3DPW. Lower values indicate better performance.

@@ -1,0 +1,1 @@
+The table compares reference translations (Ref) with predicted translations (Hyp) from a statistical machine translation model. Each row shows a source sentence and its model-generated output. Columns display the original and predicted text. Metrics are qualitative, with no numerical units—assessing fluency, faithfulness, and coherence.

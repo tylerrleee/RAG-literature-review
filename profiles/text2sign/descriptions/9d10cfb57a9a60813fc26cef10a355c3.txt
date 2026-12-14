@@ -1,0 +1,7 @@
+This is a block diagram illustrating a typical object detection architecture, commonly used in computer vision. It shows three main components: Backbone, Neck, and Head.
+
+The Backbone (left) processes input (512x512x3) through downsampling layers (C1 to C5), extracting hierarchical features. The Neck (center) fuses these features at multiple scales (16x16x512, 32x32x256, 64x64x128), often via lateral connections. The Head (right) takes these features to perform detection: a “Detect” module and separate “Classification” and “Bounding Box” regression heads.
+
+No axes or numerical values are plotted; instead, dimensions (e.g., 64x64x128) and layer names (C1–C5) label the blocks. The dotted box groups the detection and regression components.
+
+The main point is to show how multi-scale feature extraction and fusion enable accurate object localization and classification in images, a core design in modern detectors like Faster R-CNN or YOLO variants.

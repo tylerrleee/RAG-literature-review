@@ -1,0 +1,1 @@
+The table compares 3D reconstruction methods on DNA-Rendering-HiRes data, evaluating them across 'All', 'Hands', and 'Face' regions using PA-PVE and PVE metrics in millimeters. Lower values indicate better accuracy. Methods are distinguished by training regimes: finetuning (†) or training only (*).

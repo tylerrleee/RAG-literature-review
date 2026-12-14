@@ -1,0 +1,1 @@
+The table compares ASL datasets by gloss count, video count, average videos per gloss, signer count, and year. Metrics include number of glosses, videos, mean videos per gloss (unit: videos/gloss), signers, and publication year.

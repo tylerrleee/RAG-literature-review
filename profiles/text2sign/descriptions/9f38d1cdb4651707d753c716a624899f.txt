@@ -1,0 +1,1 @@
+The table compares 3D hand reconstruction methods on the FreiHAND dataset. Rows list methods; columns show metrics: PA-MPJPE (mm), PA-MPVPE (mm), F@5, and F@15. Lower values in PA-MPJPE and PA-MPVPE indicate better accuracy; higher values in F@5 and F@15 indicate better performance.

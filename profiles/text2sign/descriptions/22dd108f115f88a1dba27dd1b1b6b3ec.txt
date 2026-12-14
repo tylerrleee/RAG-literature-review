@@ -1,0 +1,1 @@
+The table compares different energy function compositions for fitting algorithms, evaluated on neutral and posed data. Metrics include L1 (↓), L2 (↓), and R².⁵ (↓), measuring error reduction. Rows show variant configurations; columns split results by data type. All metrics are in arbitrary units, lower values indicate better performance.

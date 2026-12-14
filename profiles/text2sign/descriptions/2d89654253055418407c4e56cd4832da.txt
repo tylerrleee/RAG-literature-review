@@ -1,0 +1,1 @@
+The table compares different LLMs (GPT-2, GPT-3.5, GPT-4, GPT-4o) under varying training methods (fine-tuning vs. few-shot prompting) and vocabulary constraints, using BLEU-4 scores (higher = better) to evaluate English-to-ASL gloss translation performance across different training example counts.

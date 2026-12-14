@@ -1,0 +1,173 @@
+# Project requirements for the literature library (design E2). The answer builder reads this file.
+# setup:        compared with each source's setup ("setup match" in the confidence rule)
+# requirements: pass conditions for feasibility tests (R3). The answer builder never invents a threshold.
+#
+# Sources: steps/S1_ClipStore/week1-slice.md (§7 decision table D1–D10)
+#          research/TDAF-ASL-5wk-review.md (§6 Week 2 kill criteria K1–K4, facts F1–F12)
+# Every threshold is a proposal from those designs, not a measured value (status: proposed).
+# S7 sends only {id: threshold} to the answer model, so each threshold names the quantity it limits.
+# An empty threshold means report only: S7 answers "no threshold in requirements.yaml".
+project: text2sign
+updated: 2026-12-13
+
+setup:
+  hardware:
+    - id: HW-1
+      name: dev machine
+      value: "Apple M5, 24 GB unified memory"
+    - id: HW-2
+      name: 3D extraction machine
+      value: "Linux machine with an NVIDIA CUDA GPU for SMPLer-X and WiLoR; planned, GPU model not chosen"
+      source: "week1-slice.md §5 M3, M4; TDAF-ASL-5wk-review.md F11"
+  data:
+    - id: DATA-1
+      name: sign clip store
+      value: "word_to_url.json: 2,000 English words, 1 WLASL citation-form MP4 clip per word, no variants, no pointing signs. 24-clip sample: 1.1–3.4 s, 23.976–50 fps, 288x192 to 1920x1080"
+      source: "TDAF-ASL-5wk-review.md F4, F5"
+    - id: DATA-2
+      name: Week 1 subset
+      value: "50 clips from DATA-1; expected contact anchors: chest 10, face 17, hand 10, none 13"
+      source: "week1-slice.md §4"
+    - id: DATA-3
+      name: 3D source for the clips
+      value: "SMPLer-X on every native frame (default), or SignAvatars word-subset SMPL-X fits at 24 fps if access is granted"
+      source: "week1-slice.md §5 M3, F18"
+    - id: DATA-4
+      name: text input
+      value: "English YouTube captions in about 10 s buckets grouped by time, not by sentence; 3 human-captioned demo videos"
+      source: "TDAF-ASL-5wk-review.md F7, §6 Week 1"
+  other:
+    - id: SW-1
+      name: body model and store format
+      value: "SMPL-X v1.1 neutral (smplx 0.1.28, flat_hand_mean); SMPL-X local joint rotations at 30 fps; clips mirrored to right-hand dominant"
+      source: "week1-slice.md §3, §5 M0, M5"
+    - id: SW-2
+      name: composer constants
+      value: "0.2 s slerp transition between signs; speed factor per chunk in [0.8, 1.5]; gloss budget floor(chunk_s / 0.7) per chunk until E6 measures the time per sign"
+      source: "week1-slice.md §5 M6, §7 D10; TDAF-ASL-5wk-review.md §4 failure mode 5"
+    - id: NMM-1
+      name: NMM constants
+      value: "onset lead 100–200 ms, ramps about 150 ms, headshake 2–3 Hz at ±10–15° (assumption A5, not measured; a fluent signer must tune them)"
+      source: "TDAF-ASL-5wk-review.md A5"
+    - id: RATE-1
+      name: speech and gloss rate
+      value: "English speech about 2.5 words/s; ASL gloss keeps 60–80% of the words; planner output 1.5–2.0 glosses/s (assumption A17, not measured)"
+      source: "week1-slice.md A17"
+    - id: OUT-1
+      name: output
+      value: "one MP4 per caption chunk in CaptionAid's clips contract [{token, url, target_duration}], played in Chrome by the website and the extension"
+      source: "TDAF-ASL-5wk-review.md §5; week1-slice.md §5 M7"
+    - id: EVAL-1
+      name: planned signer study
+      value: "3–5 fluent ASL signers (assumption A4); minimal-pair forced choice, 16 renders, about 20 judgments per cell"
+      source: "TDAF-ASL-5wk-review.md §2, A4"
+
+requirements:
+  # Week 1 decision table (week1-slice.md §7). Contact frame: hand-to-anchor distance <= 4 cm (τc, §6.1).
+  - id: D1
+    statement: "The clip store reproduces the fitted motion."
+    metric: "E1: P95 position error of the wrists and of the fingertips, FK(STORE-v1) vs FK(RAW-v1); count of per-frame joint steps > 60°"
+    threshold: "P95 wrist position error ≤ 1 cm; P95 fingertip position error ≤ 1.5 cm; 0 joint steps > 60° per frame"
+    applies_to: "Step A clip store (M5, STORE-v1)"
+    source: "steps/S1_ClipStore/week1-slice.md §7 D1, §6.2"
+    status: proposed
+  - id: D2
+    statement: "Monocular SMPL-X fits show the hand-to-body contacts of chest and face signs."
+    metric: "share of chest and face contact clips with at least 1 contact frame (recovered clips)"
+    threshold: "≥ 70% of chest and face contact clips have at least 1 frame with hand-to-anchor distance ≤ 4 cm"
+    applies_to: "Step A 3D extraction (M3)"
+    source: "steps/S1_ClipStore/week1-slice.md §7 D2, §6.1, A14"
+    status: proposed
+  - id: D3
+    statement: "The fit's spine3 joint is a usable ribcage frame."
+    metric: "E2 collar compensation: yaw and roll of the shoulder line (joint 16 to 17) in the spine3 frame, P90 over clips"
+    threshold: "P90 collar compensation (shoulder-line yaw and roll in the spine3 frame) ≤ 10°"
+    applies_to: "Step A ribcage frame (§3)"
+    source: "steps/S1_ClipStore/week1-slice.md §7 D3, §6.3"
+    status: proposed
+  - id: D4
+    statement: "A canonical torso can replace the source torso without moving contacts."
+    metric: "E3 variant V1 vs V0: contact error, P90, all anchor classes"
+    threshold: "P90 contact error after torso replacement ≤ 1 cm"
+    applies_to: "Step B composer, torso channel (M6)"
+    source: "steps/S1_ClipStore/week1-slice.md §7 D4, §6.4"
+    status: proposed
+  - id: D5
+    statement: "A canonical head keeps face contacts."
+    metric: "E3 variant V2 vs V0: contact error at face anchors, P90"
+    threshold: "P90 face contact error after head replacement ≤ 1.5 cm"
+    applies_to: "Step B composer, head channel (M6)"
+    source: "steps/S1_ClipStore/week1-slice.md §7 D5, §6.4"
+    status: proposed
+  - id: D6
+    statement: "One avatar body shape serves all clips."
+    metric: "E3 variant V3 vs V0: contact error, P90"
+    threshold: "P90 contact error after body-shape replacement ≤ 2 cm"
+    applies_to: "Step B composer, avatar shape (M6)"
+    source: "steps/S1_ClipStore/week1-slice.md §7 D6, §6.4"
+    status: proposed
+  - id: D7
+    statement: "Head NMMs can run during face contacts without a gate."
+    metric: "E4 face contact error under head offsets (shake ±12° at 2.5 Hz, nod 8°, tilt 8°) without a gate, P90"
+    threshold: "P90 face contact error under ungated head NMM offsets ≤ 1.5 cm"
+    applies_to: "Step B NMM scheduler (M6 apply_offset)"
+    source: "steps/S1_ClipStore/week1-slice.md §7 D7, §6.5"
+    status: proposed
+  - id: D8
+    statement: "Torso decoupling reduces the wrist jump at clip boundaries on WLASL clips."
+    metric: "E5 torso share: median((J_W − J_R) / J_W) of the boundary wrist jump"
+    threshold: "torso share of the boundary wrist jump ≥ 20%"
+    applies_to: "Step A store format and Step B composer (decoupling)"
+    source: "steps/S1_ClipStore/week1-slice.md §7 D8, §6.6"
+    status: proposed
+  - id: D9
+    statement: "Report what decoupling buys under NMM torso motion."
+    metric: "E4 chest contact error at lean 10°, W minus R"
+    threshold: ""   # report only
+    applies_to: "Step B NMM scheduler, torso offsets"
+    source: "steps/S1_ClipStore/week1-slice.md §7 D9"
+    status: proposed
+  - id: D10
+    statement: "Report whether the avatar can sign at speech rate."
+    metric: "E6 required speed-up s* = g × c for g = 1.5 and 2.0 glosses/s; c = median trimmed sign duration + 0.2 s"
+    threshold: ""   # report only; s* > 1.5 at 1.5 glosses/s means the planner must drop glosses
+    applies_to: "Step B planner gloss budget and composer speed"
+    source: "steps/S1_ClipStore/week1-slice.md §7 D10, §6.7"
+    status: proposed
+
+  # Week 2 kill criteria (TDAF-ASL-5wk-review.md §6)
+  - id: K1
+    statement: "Signs stay recognizable after the 3D lift and retarget."
+    metric: "50-clip audit: share of renders marked 'same sign' by a fluent signer, or by two team members side by side with the source"
+    threshold: "≥ 70% of audited renders marked 'same sign', and every word in the demo sentences passes or has a replacement"
+    applies_to: "Step A clip store and Step C render"
+    source: "research/TDAF-ASL-5wk-review.md §6 K1"
+    status: proposed
+  - id: K2a
+    statement: "Signers can read NMMs on the avatar."
+    metric: "perceivability block (8 renders): share of NMM renders read as the intended type; share of no-NMM renders read as statement and affirmative"
+    threshold: "≥ 75% of NMM renders read as the intended sentence type, and ≥ 75% of no-NMM renders read as statement and affirmative"
+    applies_to: "Step B NMM scheduler and Step C render"
+    source: "research/TDAF-ASL-5wk-review.md §2, §6 K2a"
+    status: proposed
+  - id: K2b
+    statement: "Constituent-scoped NMMs (B2) are read correctly more often than sentence-global flags (B1)."
+    metric: "scope block (8 renders): share of renders read as 'statement', B2 minus B1"
+    threshold: "B2 renders read as 'statement' at least 20 percentage points more often than B1 renders"
+    applies_to: "Step B NMM scheduler (autosegmental NMM tier)"
+    source: "research/TDAF-ASL-5wk-review.md §2, §6 K2b"
+    status: proposed
+  - id: K3
+    statement: "The slice runs end to end."
+    metric: "YouTube captions to avatar MP4 in the CaptionAid History page"
+    threshold: "end-to-end run works by Week 2 day 5"
+    applies_to: "Step C integration"
+    source: "research/TDAF-ASL-5wk-review.md §6 K3"
+    status: proposed
+  - id: K4
+    statement: "The planner tags NMM span types and span boundaries correctly."
+    metric: "on 50 hand-labeled sentences: NMM span-type F1; span-boundary exact match"
+    threshold: "NMM span-type F1 ≥ 0.85 and span-boundary exact match ≥ 70%"
+    applies_to: "Step B planner (to_plan)"
+    source: "research/TDAF-ASL-5wk-review.md §6 K4"
+    status: proposed

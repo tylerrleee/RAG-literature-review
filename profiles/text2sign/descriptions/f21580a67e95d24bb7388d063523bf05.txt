@@ -1,0 +1,1 @@
+The table compares human reference captions with outputs from zero-shot and fine-tuned models on sampled sentences. Rows show input sentences and model-generated responses. Columns distinguish reference, zero-shot, and fine-tuned outputs. Metrics are qualitative accuracy and fluency, measured by alignment to original intent and coherence, without numerical units.

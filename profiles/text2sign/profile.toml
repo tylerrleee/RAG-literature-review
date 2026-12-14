@@ -1,0 +1,6 @@
+# Domain pack for the text2sign project. The code has no sign-language wording; it reads it from here.
+name = "text2sign"
+# Short topic, used in the answer prompt: "supports feasibility research on <topic>".
+topic = "sign language generation"
+# Longer description, used in the translation prompt: "a literature library about <domain>".
+domain = "sign language generation (papers on ASL datasets, text-to-sign systems, 3D body, hand and face models, and user studies with Deaf signers)"

@@ -1,0 +1,1 @@
+The table compares proposed and baseline methods for 3D hand reconstruction on HO3D. Rows list methods; columns show metrics: MPFVE (mm), MPFJE (mm), Jitter (mm), and RTE (mm). Lower values indicate better temporal coherence and less jitter. Ground truth is included for reference.

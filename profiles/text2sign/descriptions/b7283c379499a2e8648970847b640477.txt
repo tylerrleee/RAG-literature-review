@@ -1,0 +1,1 @@
+The table compares 9 methods on the AGORA test set, evaluating their performance across four metrics: NMVE, NMJE, MVE, and MPJPE (all in mm), with subcategories for full-body and specific body parts (face, hands). Methods are marked as finetuned (†) or trained only (⋆) on AGORA data. Lower values indicate better performance.

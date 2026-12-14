@@ -1,0 +1,1 @@
+The table compares datasets ranked by Mean Per Joint Error (MPE) when trained on each dataset’s training set and evaluated on four benchmarks: AGORA, UBody, EgoBody (EgoSet), and 3DPW. MPE is in arbitrary units, lower is better. Top-1 and Top-5 rankings are highlighted.

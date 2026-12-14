@@ -1,0 +1,1 @@
+The table compares performance of facial alignment methods under neutral and posed conditions. Rows are methods; columns show metrics: L1/L2 distance (lower is better), NC (higher is better), and R².⁵ (lower is better). Units are pixel distances and correlation coefficients.

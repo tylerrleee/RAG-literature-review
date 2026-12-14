@@ -1,0 +1,1 @@
+The table compares normal estimation methods using cosine similarity against ground truth. Rows list methods (Metric3D, Sapiens-2B, Diff-E2E, Ours). Columns show similarity scores. Metric: cosine similarity, unitless, higher is better. Results averaged across benchmark images.

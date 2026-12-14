@@ -1,0 +1,5 @@
+This figure displays six scatter plots comparing human pose datasets across different modalities. Each subplot (a–f) visualizes data points from five datasets: All, AGORA, EgoBody, 3DPW, and UBody, color-coded per dataset. The x- and y-axes represent latent space dimensions (likely from a learned embedding), with values ranging from -10 to +15 (x) and -12 to +12 (y). 
+
+Subplot (a) shows appearance from HumanBench; (b) global orientation; (c) body pose; (d) appearance from OSX; (e) scene types (In-the-Wild, Indoor, Studio); and (f) real vs. synthetic data. The plots reveal clustering patterns: real data (f) and body pose (c) show tighter groupings, while appearance (a, d) and scenes (e) show more dispersed clusters. 
+
+The main point is to illustrate how different datasets and modalities cluster in a shared latent space, highlighting overlaps and separations. This helps assess dataset compatibility and model generalization for human pose estimation.

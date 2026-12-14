@@ -1,0 +1,1 @@
+The table compares I3D and Pose-TGCN models’ top-10 accuracy (%) when trained and tested on different WLASL subset sizes (100, 300, 1000, 2000). Rows show training datasets; columns show test datasets. Metrics are accuracy percentages.

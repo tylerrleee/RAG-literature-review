@@ -1,0 +1,1 @@
+The table compares 30 human pose estimation datasets across evaluation metrics: mean primary error (MPE) in millimeters, and per-view error (PVE) in millimeters. Rows represent datasets with training instance counts, scene types, realism, and model compatibility. Columns show performance on AGORA, UBody, EgoBody, 3DPW, and EHF test sets, with top-1 and top-5 rankings.

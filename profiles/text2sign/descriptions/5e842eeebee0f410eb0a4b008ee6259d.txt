@@ -1,0 +1,1 @@
+The table compares caption and video statistics in the YouTube-ASL corpus. Rows show metrics: caption count, length (char/word), duration (sec), and video duration (sec). Columns list average and 90th percentile values. Units are characters, words, and seconds.

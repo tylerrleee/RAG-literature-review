@@ -1,0 +1,1 @@
+The table compares ground-truth translations with two automated methods (Skeleton, EDN) for two video clips. Rows show GT and each method’s output. Columns present the original GT phrases and corresponding generated translations. Metrics are qualitative accuracy and fluency, with no numerical units.

@@ -1,0 +1,1 @@
+The table compares generated skeletons versus GAN-generated videos using accuracy (%), mean opinion score (MOS), and translation quality (BLEU scores). Rows represent data types; columns show metrics. Units: percentage for accuracy, dimensionless MOS, and BLEU scores (dimensionless).

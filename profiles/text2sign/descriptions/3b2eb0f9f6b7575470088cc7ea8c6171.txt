@@ -1,0 +1,1 @@
+The table compares translation performance of three models—Conv-GRU, I3D-transformer, and the proposed method—on DEV and TEST sets. Metrics include ROUGE, BLEU-1 to BLEU-4, and BLEURT, all in dimensionless scores. Rows are models; columns are evaluation metrics and datasets.

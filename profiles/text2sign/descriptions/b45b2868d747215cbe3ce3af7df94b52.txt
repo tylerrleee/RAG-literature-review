@@ -1,0 +1,1 @@
+The table compares publicly available continuous sign language datasets by language, vocabulary size, video duration, number of signers, and modalities (multiview, transcription, gloss, pose, depth, speech). Metrics include vocabulary count, duration in hours or minutes, signer count, and presence/absence of modalities.

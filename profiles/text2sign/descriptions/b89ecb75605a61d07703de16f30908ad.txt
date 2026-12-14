@@ -1,0 +1,1 @@
+The table compares two model variants—global and global plus local visual features—across five metrics: ROUGE, BLEU-1, BLEU-2, BLEU-3, and BLEU-4. All metrics are unitless scores measuring text generation quality.

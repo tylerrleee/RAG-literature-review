@@ -1,0 +1,1 @@
+The table compares four methods’ performance on PA-PVE and PVE metrics (in mm) across three anatomical regions: All, Hands, and Face. It evaluates transferability without fine-tuning, using EHF as a validation dataset. Metrics are mean absolute errors, lower values indicate better performance.

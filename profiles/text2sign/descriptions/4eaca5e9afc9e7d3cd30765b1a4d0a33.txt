@@ -1,0 +1,1 @@
+The table compares 7 methods on UBody, measuring average point-wise and point-wise vertex error (PVE) in millimeters across full body, hands, and face regions. Rows list methods; columns show error metrics by body part. Bold indicates best performance; underlined denotes best for that metric. † and * denote fine-tuning or training solely on UBody.

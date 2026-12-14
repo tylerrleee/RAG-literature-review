@@ -1,0 +1,1 @@
+The table compares utterance data across two speakers, showing video, view, gloss, and English translation. Rows represent individual utterances; columns detail visual and linguistic components. Metrics include gloss (morphosyntactic), hand shapes, and English translation, with no numerical units specified.

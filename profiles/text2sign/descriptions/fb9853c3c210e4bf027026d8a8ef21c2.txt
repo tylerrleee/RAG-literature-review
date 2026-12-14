@@ -1,0 +1,1 @@
+The table compares different model configurations on the FreiHAND dataset, varying backbone, training data, and refinement module. Metrics include PA-MPJPE (mm), PA-MPVPE (mm), F@5, and F@15 (unitless). Each row represents a variant, columns show performance metrics, with lower values better for errors, higher for F scores.

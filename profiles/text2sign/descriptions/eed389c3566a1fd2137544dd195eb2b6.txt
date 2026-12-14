@@ -1,0 +1,8 @@
+This figure displays four pie charts, each representing demographic or ideological breakdowns of audiences for different media outlets or groups. 
+
+Top-left: Gender distribution — 42.7% Male, 48.2% Female, 9.1% Other.  
+Top-right: Ethnicity — 68.6% White, 11.5% Latino, 5.3% Asian, 13.3% Black, 1.3% Other.  
+Bottom-left: Political leaning — 83.0% Right, 17.0% Left.  
+Bottom-right: Media outlet preference — 44.3% TheDailyMoth, 40.1% Sign1News, 15.6% NAD.
+
+Each chart is labeled with categories and percentages. There are no axes or numerical scales — pie charts inherently show proportions. The main point is to visually compare audience composition across demographics and media preferences, highlighting that “TheDailyMoth” and “Sign1News” have similar audience shares, while “NAD” has a smaller share. The political chart shows a heavily right-leaning audience. The figure likely aims to illustrate audience segmentation for targeted media or research purposes.

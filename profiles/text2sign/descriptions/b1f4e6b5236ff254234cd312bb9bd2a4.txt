@@ -1,0 +1,1 @@
+The table compares 17 methods on ARCTIC, measuring average point-wise and volumetric errors (PVE) in millimeters for full-body, hands, and face regions. Rows list methods; columns split metrics by region. Bold indicates best, underlined indicates second-best. † marks finetuned methods.

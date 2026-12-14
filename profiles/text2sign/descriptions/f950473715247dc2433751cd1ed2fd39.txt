@@ -1,0 +1,8 @@
+This figure illustrates a multi-stage facial recognition or 3D reconstruction pipeline. It’s a 4-row grid showing the same 12 faces through progressive processing steps.
+
+Top row: Original color images of faces.
+Second row: Faces with color-mapped facial landmarks (e.g., red for eyes, green for mouth).
+Third row: Wireframe mesh overlays on faces, indicating 3D geometry.
+Bottom row: Black-and-white wireframe meshes, representing the final 3D mesh output.
+
+There are no axes, labels, or numerical values — it’s a visual comparison. The main point is to demonstrate how a system transforms raw 2D images into structured 3D facial models by progressively extracting and refining facial features. The yellow glasses on one subject highlight that the system can handle accessories. The figure effectively communicates the pipeline’s capability to reconstruct detailed 3D geometry from 2D inputs, useful for applications like virtual reality, facial animation, or biometrics.

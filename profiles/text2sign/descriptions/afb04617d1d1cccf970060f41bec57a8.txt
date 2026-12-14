@@ -1,0 +1,1 @@
+The table compares ASL gloss translation performance under varying preprocessing, vocabulary, and grammar rule conditions. Rows show configurations; columns list metrics (BLEU-1 to TER) with units as scores. ↑ indicates better performance for higher values, ↓ for lower. Best results are bolded. TER is minimized for better performance.

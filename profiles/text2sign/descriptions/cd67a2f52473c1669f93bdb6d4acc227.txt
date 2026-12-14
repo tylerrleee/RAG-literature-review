@@ -1,0 +1,1 @@
+The table compares 3D human pose estimation methods on the 3DPW dataset, split by body-only (SMPL) and whole-body (SMPL-X) approaches. It evaluates two metrics: MPJPE and PA-MPJPE, both in millimeters. Rows list methods, columns show metrics, with notation indicating training/fine-tuning conditions and head usage for SMPL regression.

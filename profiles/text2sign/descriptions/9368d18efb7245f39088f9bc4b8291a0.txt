@@ -1,0 +1,1 @@
+The table compares detection and correctness metrics for keypoints—overall and specifically for hands—across varying OpenPose confidence thresholds. Metrics are percentage values: PDK (Percentage of Detected Keypoints) and PCK (Percentage of Correct Keypoints), measured at confidence levels 0, 0.2, and 0.5.

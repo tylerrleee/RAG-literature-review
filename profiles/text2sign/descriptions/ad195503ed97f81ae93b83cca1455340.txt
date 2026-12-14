@@ -1,0 +1,1 @@
+The table compares different model configurations of SMPLify-X on the EHF dataset, measuring 3D vertex-to-vertex error in millimeters. Rows show variations (e.g., gender-neutral model, GMM replacement, no collision). Columns list each version’s error metric. Metrics reflect accuracy contributions via error reduction.

@@ -1,0 +1,1 @@
+The table compares different sign datasets (ASLLVD, ASLLRP, DawnSignPress, RIT) and their corresponding video annotations. Rows group signs by source and type (isolated or sentence-based). Columns show start/end handshapes, unique IDs, and video formats (sign clip, utterance video, composite video). Metrics include video file identifiers and playback types.

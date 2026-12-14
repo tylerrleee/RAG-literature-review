@@ -1,0 +1,1 @@
+The table compares different methods on EgoBody-EgoSet, measuring pose and vertex errors (PVE) in millimeters across full-body, hands, and face regions. Rows list methods; columns show metrics for each region. Metrics are PA-PVE and PVE, both in millimeters, with lower values indicating better performance.

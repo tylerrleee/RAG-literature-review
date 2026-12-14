@@ -1,0 +1,5 @@
+This bar chart compares two metrics — “Non-duplicate” (blue) and “Duplicate” (orange) — across five evaluation measures: ROUGE, BLEU-1, BLEU-2, BLEU-3, and BLEU-4. The vertical axis represents percentage scores (0–100), while the horizontal axis lists the evaluation metrics. 
+
+For each metric, the orange “Duplicate” bars are consistently much taller than the blue “Non-duplicate” bars, indicating that duplicate content scores significantly higher across all measures. For example, ROUGE shows ~68% for duplicate vs. ~15% for non-duplicate; BLEU-4 shows ~75% vs. ~4%. 
+
+The chart’s main point is to highlight that duplicate content receives substantially higher scores under these metrics, suggesting a potential flaw or bias — perhaps that these metrics favor repeated or copied text over original content. This could imply that the evaluation system is not effectively distinguishing between unique and duplicated text, which may be critical for tasks like plagiarism detection or content originality assessment.

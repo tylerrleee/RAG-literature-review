@@ -1,0 +1,1 @@
+The table compares different finetuning strategies for a 3D human pose model, varying which network parts are updated. Metrics include PA-PVE and PVE in millimeters, split by body regions (All, Hands, Face). It shows performance differences when finetuning the full network, neck+head, or only the head, with some models finetuned on UBody train data.

@@ -1,0 +1,6 @@
+For How2Sign, YouTube-ASL and OpenASL, what are the hours, number of signers, and frame rate?
+Which text-to-sign systems generate non-manual markers, and how does each one represent them?
+How many Deaf participants did each avatar study have, and what comprehension scores did it report?
+Does any paper report a user study of torso-aware sign rendering?
+Which requirement thresholds could REQ-1 use, and which source states them?
+What do systems report for latency or frames per second on Apple-silicon or consumer GPUs?

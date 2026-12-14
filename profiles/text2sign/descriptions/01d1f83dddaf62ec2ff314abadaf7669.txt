@@ -1,0 +1,1 @@
+The table compares prompt variations for ASL translation tasks, with rows indicating presence or absence of limited vocabulary and grammar rules. Columns show corresponding prompt text. Metrics are not provided; units are not specified. It evaluates how different contextual instructions affect prompt design.

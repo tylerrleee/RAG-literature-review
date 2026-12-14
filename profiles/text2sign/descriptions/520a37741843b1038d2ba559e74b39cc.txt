@@ -1,0 +1,1 @@
+The table compares performance metrics (ROUGE, BLEU-1 to BLEU-4) across two pre-training data setups: Kinetics-400 (K) and a combined K→W setup. Metrics are unitless scores measuring text generation quality, with higher values indicating better performance.

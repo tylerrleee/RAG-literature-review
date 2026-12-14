@@ -1,0 +1,1 @@
+The table compares 17 methods on AGORA validation set metrics: PA-PVE and PVE (in mm), split by body regions (All, Hands, Face). Rows list methods; columns show metrics per region. Bold/underlined values indicate best performance. † denotes finetuned methods.

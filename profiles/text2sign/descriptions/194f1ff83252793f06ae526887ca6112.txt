@@ -1,0 +1,1 @@
+The table compares two pre-training conditions—“iso only” (isolated signs) vs. “+spotted” (with spotted signs)—on five metrics: ROUGE, BLEU-1 to BLEU-4. All metrics are unitless scores measuring translation quality or similarity. Rows show model variants; columns show evaluation metrics.

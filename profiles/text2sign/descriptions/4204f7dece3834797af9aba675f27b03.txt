@@ -1,0 +1,1 @@
+The table compares video generation methods under different experiment conditions. Rows show methods (Baseline, Proposed, Frame Quality Check variants). Columns list metrics: L1, PSNR, SSIM, LPIPS, FID, FID-VID, FVD — with units implied by metric type (e.g., FID, FVD are dimensionless scores). ↑/↓ indicate better performance direction.

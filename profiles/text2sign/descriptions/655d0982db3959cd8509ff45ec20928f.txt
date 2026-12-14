@@ -1,0 +1,1 @@
+The table compares signed utterances across multiple modalities: video of the utterance, video of the sign, visual gloss icons, and linguistic annotations (gloss, handshapes, English translation). Metrics include gloss categories (e.g., negative, wh question, topic) and descriptive features like handshape and emotional context, with units in textual labels and icon references.

@@ -1,0 +1,1 @@
+The table compares 7 methods on EgoBody-EgoSet, measuring pose and vertex error (PVE) in mm for full body, hands, and face. Rows list methods; columns show metrics split by body part. † indicates fine-tuning on the dataset, * indicates training only on it.

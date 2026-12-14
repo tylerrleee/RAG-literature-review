@@ -1,0 +1,1 @@
+The table compares publicly available sign language datasets by modality: video count, frame count, duration, articulation type (isolated or continuous), pose annotation types, and signer count. Metrics include video/frame counts, duration in hours, and annotation types like 2D keypoints, depth, or 3D mesh data.

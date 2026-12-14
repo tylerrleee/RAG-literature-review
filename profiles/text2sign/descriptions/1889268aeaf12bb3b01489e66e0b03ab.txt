@@ -1,0 +1,1 @@
+The table compares 3D motion generation quality across data types (Real motion, Holistic, Gesture) and embedding methods (Language, HamNoSys, Word-300). Metrics include R-Precision (↑), FID (↓), Diversity (→), MM (→), and MM-dist (↓), evaluated at top-1, top-3, and top-5 levels.

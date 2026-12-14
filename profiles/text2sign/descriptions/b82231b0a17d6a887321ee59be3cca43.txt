@@ -1,0 +1,1 @@
+The table compares 17 methods on UBody, measuring pose and vertex error (PVE) in mm across full-body, hands, and face regions. Rows list methods; columns show metrics for each region. Metrics: PA-PVE (mm) and PVE (mm), both minimized. † indicates finetuning on UBody training data.
