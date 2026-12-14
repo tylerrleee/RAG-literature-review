@@ -1,0 +1,15 @@
+# Library packages added to the paper-tools .venv by notebooks/S1_environment_check.ipynb (M0).
+# Install with the current package list as constraints, so that no installed package changes:
+#   .venv/bin/python -m pip freeze > /tmp/venv-freeze.txt
+#   .venv/bin/python -m pip install -c /tmp/venv-freeze.txt -r <rag-literature>/notebooks/requirements.txt
+sentence-transformers==6.3.0
+transformers==5.24.1
+trafilatura==2.4.0
+psutil==7.2.2
+# Added by the retired RAG_literature/setup.sh for the RAG stage notebooks (S2–S7), 2026-12-07:
+langchain-postgres==0.0.19
+langchain-huggingface==1.3.0
+greenlet==3.5.6
+typesafe-sdk==0.7.6
+# Needed by S7 (%run -i on S3–S6 notebooks):
+nbformat==5.11.1

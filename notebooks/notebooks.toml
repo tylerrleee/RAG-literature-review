@@ -1,0 +1,78 @@
+# Settings that only the S1–S7 notebooks use. Shared values (models, gates, loop, web, token_budget) come from ../config.toml.
+# Each notebook loads ../config.toml, then replaces three parts of it with the parts below:
+#   CONFIG["models"]                         the S1 model record (the package config no longer holds it)
+#   CONFIG["rag"]["stores"]                  the notebook stores: Postgres database `rag_literature`, a SQLite record manager and a file docstore
+#   CONFIG["rag"]["retrieval"]["children_per_parent"]
+# Paths in [rag.stores] are relative to this folder. The package database `rag_lit` is never touched by the notebooks.
+
+[models.text_embedder]
+repo = "Qwen/Qwen3-Embedding-0.6B"
+files = []
+runtime = "sentence-transformers"
+precision = "bfloat16"
+status = "core"
+
+[models.text_reranker]
+repo = "Qwen/Qwen3-Reranker-0.6B"
+files = []
+runtime = "sentence-transformers"
+precision = "bfloat16"
+status = "core"
+
+[models.image_embedder]
+repo = "Qwen/Qwen3-VL-Embedding-2B"
+files = []
+runtime = "sentence-transformers"
+precision = "bfloat16"
+status = "core"
+
+[models.image_reranker]
+repo = "Qwen/Qwen3-VL-Reranker-2B"
+files = []
+runtime = "sentence-transformers"
+precision = "bfloat16"
+status = "core"
+
+[models.description]
+repo = "Qwen/Qwen3-VL-8B-Instruct-GGUF"
+files = ["Qwen3VL-8B-Instruct-Q4_K_M.gguf", "mmproj-Qwen3VL-8B-Instruct-Q8_0.gguf"]
+runtime = "llama-server"
+precision = "Q4_K_M"
+status = "core"
+
+[models.text_embedder_large]
+repo = "Qwen/Qwen3-Embedding-4B"
+files = []
+runtime = "sentence-transformers"
+precision = "bfloat16"
+status = "deferred"
+when = "step 3, if the 0.6B model misses answers"
+
+[models.image_embedder_alt]
+repo = "nomic-ai/nomic-embed-multimodal-3b"
+files = []
+runtime = "transformers"
+precision = "bfloat16"
+status = "deferred"
+when = "step 4, if Qwen3-VL-Embedding-2B does not beat caption-only search"
+
+[models.description_alt]
+repo = "ggml-org/gemma-3-12b-it-GGUF"
+files = ["gemma-3-12b-it-Q4_K_M.gguf", "mmproj-model-f16.gguf"]
+runtime = "llama-server"
+precision = "Q4_K_M"
+status = "deferred"
+when = "step 6"
+
+# ---------------------------------------------------------------------------
+# Notebook stores (S2 writes them; S3–S7 read them). Same tables and files as the retired RAG_literature/.
+
+[rag.stores]
+pg_url = "postgresql+psycopg://tienle@localhost:5432/rag_literature"
+text_table = "text_items"     # VectorStore: section and table children
+figure_table = "figure_items" # ImageStore: figure children
+record_manager = "data/record_manager.sqlite"
+docstore = "data/docstore"
+
+[rag.retrieval]
+children_per_parent = 5      # search k = parents wanted × this, because several children share a parent
